@@ -1,0 +1,532 @@
+﻿#
+# Version 8.0
+#
+ui.Default=é»˜è®¤
+ui.Modern=çŽ°ä»£
+setting.display_mode=æ˜¾ç¤ºæ¨¡å¼
+setting.display_mode.description=é€‰æ‹©æ˜¾ç¤ºæ¨¡å¼
+setting.vanilla_effects=åŽŸç‰ˆæ•ˆæžœ
+setting.vanilla_effects.description=å¼€/å…³åŽŸç‰ˆè¯æ°´æ•ˆæžœæ˜¾ç¤º
+text.all=å…¨éƒ¨
+setting.uistyle=ç•Œé¢é£Žæ ¼
+setting.uistyle.description=é€‰æ‹©ç•Œé¢é£Žæ ¼
+text.hud=HUD
+text.render=è§†è§‰
+text.player=çŽ©å®¶
+text.misc=æ‚é¡¹
+text.home=ä¸»é¡µ
+text.mods=æ¨¡ç»„
+text.music=éŸ³ä¹
+text.profile=é…ç½®
+text.capes=æŠ«é£Ž
+text.settings=è®¾ç½®
+text.search=æœç´¢
+text.selectfile=é€‰æ‹©æ–‡ä»¶
+text.addcape=æ·»åŠ æŠ«é£Ž
+text.selectcape=é€‰æ‹©æŠ«é£Žæ–‡ä»¶
+text.invalidcape=æ— æ•ˆçš„æŠ«é£Žæ ¼å¼ï¼æŠ«é£Žå¿…é¡»æ˜¯64x32æˆ–128x64åƒç´ ã€‚
+text.capeexists=æŠ«é£Žå·²å­˜åœ¨ï¼
+text.add=æ·»åŠ 
+text.name=åç§°
+text.serveraddress=æœåŠ¡å™¨åœ°å€
+text.createprofile=åˆ›å»ºé…ç½®
+text.icon=å›¾æ ‡
+
+menu.singleplayer=å•äººæ¸¸æˆ
+menu.multiplayer=å¤šäººæ¸¸æˆ
+menu.realms=Minecraft Realms
+menu.options=é€‰é¡¹
+menu.quit=é€€å‡ºæ¸¸æˆ
+gui.done=å®Œæˆ
+gui.mainmenu.customization=ä¸»ç•Œé¢è‡ªå®šä¹‰
+
+language.english=English
+language.chinese=ä¸­æ–‡
+language.japanese=æ—¥æœ¬èªž
+
+design.simple=ç®€çº¦
+design.classic=ç»å…¸
+design.clear=é€æ˜Ž
+design.materialyou=MaterialYou
+
+mod.hudsettings.name=ç•Œé¢
+mod.hudsettings.description=è‡ªå®šä¹‰ç•Œé¢
+
+mod.modmenu.name=æ¨¡ç»„èœå•
+mod.modmenu.description=è‡ªå®šä¹‰æ¨¡ç»„èœå•ç›¸å…³è®¾ç½®
+
+mod.PackDisplayMod.name=æè´¨åŒ…æ˜¾ç¤º
+mod.PackDisplayMod.description=æ˜¾ç¤ºå½“å‰æè´¨åŒ…
+
+mod.fpsdisplay.name=å¸§çŽ‡æ˜¾ç¤º
+mod.fpsdisplay.description=æ˜¾ç¤ºMinecraftå¸§çŽ‡
+
+mod.coords.name=åæ ‡
+mod.coords.description=æ˜¾ç¤ºä½ çš„åæ ‡
+
+mod.hiteffect.name=æ‰“å‡»æ•ˆæžœ
+mod.hiteffect.description=è‡ªå®šä¹‰æ‰“å‡»æ•ˆæžœçš„ç²’å­å’ŒéŸ³æ•ˆ
+setting.particle.enabled=å¯ç”¨ç²’å­
+setting.particle.enabled.description=å¯ç”¨æ‰“å‡»ç²’å­æ•ˆæžœ
+setting.particle.type=ç²’å­ç±»åž‹
+setting.particle.type.description=é€‰æ‹©ç²’å­æ•ˆæžœç±»åž‹
+setting.particle.amount=ç²’å­æ•°é‡
+setting.particle.amount.description=è®¾ç½®ç²’å­æ•°é‡
+setting.sound.enabled=å¯ç”¨éŸ³æ•ˆ
+setting.sound.enabled.description=å¯ç”¨æ‰“å‡»éŸ³æ•ˆ
+setting.sound.type=éŸ³æ•ˆç±»åž‹
+setting.sound.type.description=é€‰æ‹©éŸ³æ•ˆç±»åž‹
+setting.always.active=å§‹ç»ˆæ¿€æ´»
+setting.always.active.description=æ— è®ºæ¡ä»¶å¦‚ä½•éƒ½è§¦å‘æ•ˆæžœ
+setting.critical.only=ä»…æš´å‡»
+setting.critical.only.description=ä»…åœ¨æš´å‡»æ—¶è§¦å‘
+setting.enchantment.only=ä»…é™„é­”
+setting.enchantment.only.description=ä»…åœ¨æ­¦å™¨æœ‰é™„é­”æ—¶è§¦å‘
+setting.blood=è¡€æ¶²
+setting.totem=å›¾è…¾
+setting.none=æ— 
+setting.sound.hit=æ‰“å‡»éŸ³æ•ˆ
+setting.sound.totem=å›¾è…¾éŸ³æ•ˆ
+setting.sound.bell=é“ƒé“›éŸ³æ•ˆ
+setting.sound.anvil=é“ç §éŸ³æ•ˆ
+setting.sound.none=æ— éŸ³æ•ˆ
+
+mod.nameprotect.name=åå­—ä¿æŠ¤
+mod.nameprotect.description=åœ¨æœ¬åœ°ä¼ªè£…ä½ çš„çŽ©å®¶åå­—
+
+setting.nameprotect.name=æ˜¾ç¤ºåå­—
+setting.nameprotect.name.description=ç”¨äºŽæ›¿æ¢çœŸå®žåå­—çš„è‡ªå®šä¹‰åå­—
+setting.nameprotect.color=åå­—é¢œè‰²
+setting.nameprotect.color.description=ä¼ªè£…åå­—çš„è‡ªå®šä¹‰é¢œè‰²
+
+mod.blockoverlay.name=æ–¹å—è½®å»“
+mod.blockoverlay.description=è‡ªå®šä¹‰æ–¹å—è½®å»“é¢œè‰²
+
+mod.combocounter.name=è¿žå‡»è®¡æ•°
+mod.combocounter.description=æ˜¾ç¤ºè¿žå‡»æ•°
+
+mod.targethud.name=ç›®æ ‡ä¿¡æ¯æ˜¾ç¤º
+mod.targethud.description=æ”»å‡»æ—¶æ˜¾ç¤ºç›®æ ‡çŽ©å®¶ä¿¡æ¯
+
+setting.health.display=è¡€é‡æ˜¾ç¤ºæ¨¡å¼
+setting.health.display.description=é€‰æ‹©è¡€é‡æ˜¾ç¤ºæ–¹å¼
+setting.text=æ–‡å­—
+setting.bar=æ¡å½¢
+
+setting.glow=å…‰æ™•
+setting.glow.description=æ–‡æœ¬å…‰æ™•
+setting.glow.intensity=å…‰æ™•å¼ºåº¦
+setting.glow.intensity.description=è®¾ç½®å…‰æ™•å¼ºåº¦
+setting.glow.range=å…‰æ™•èŒƒå›´
+setting.glow.range.description=è®¾ç½®å…‰æ™•èŒƒå›´
+
+mod.modernhotbar.name=çŽ°ä»£å¿«æ·æ 
+mod.modernhotbar.desc=è®©ä½ çš„å¿«æ·æ æ›´å¥½çœ‹
+
+mod.reachdisplay.name=æ”»å‡»è·ç¦»æ˜¾ç¤º
+mod.reachdisplay.description=æ˜¾ç¤ºæ”»å‡»è·ç¦»
+
+mod.daycounter.name=å¤©æ•°è®¡æ•°
+mod.daycounter.description=ç»Ÿè®¡Minecraftå¤©æ•°
+
+setting.showarmorbar=è£…å¤‡æ•°å€¼æ˜¾ç¤º
+setting.showarmorbar.description=æ˜¾ç¤ºè£…å¤‡æ•°å€¼
+setting.showexperiencebar=ç»éªŒå€¼æ˜¾ç¤º
+setting.showexperiencebar.description=æ˜¾ç¤ºç»éªŒå€¼
+setting.shownumericalvalues=æ•°å€¼æ˜¾ç¤º
+setting.shownumericalvalues.description=æ•°å€¼
+
+mod.stopwatch.name=ç§’è¡¨
+mod.stopwatch.description=è®¡æ—¶
+
+mod.playercounter.name=çŽ©å®¶è®¡æ•°
+mod.playercounter.description=æ˜¾ç¤ºçŽ©å®¶æ•°é‡
+
+mod.healthdisplay.name=ç”Ÿå‘½å€¼æ˜¾ç¤º
+mod.healthdisplay.description=æ˜¾ç¤ºä½ çš„ç”Ÿå‘½å€¼
+
+mod.yawdisplay.name=åèˆªè§’æ˜¾ç¤º
+mod.yawdisplay.description=æ˜¾ç¤ºä½ çš„åèˆªè§’
+
+mod.pitchdisplay.name=ä¿¯ä»°è§’æ˜¾ç¤º
+mod.pitchdisplay.description=æ˜¾ç¤ºä½ çš„ä¿¯ä»°è§’
+
+mod.inventorydisplay.name=ç‰©å“æ æ˜¾ç¤º
+mod.inventorydisplay.description=æ˜¾ç¤ºä½ çš„ç‰©å“æ ä¸­çš„ç‰©å“
+
+mod.jumpresetindicator.name=è·³è·ƒé‡ç½®æŒ‡ç¤ºå™¨
+mod.jumpresetindicator.description=æŒ‡ç¤ºè·³è·ƒé‡ç½®æ˜¯å¦æ­£ç¡®æ‰§è¡Œ
+
+mod.snaptap.name=å¿«åˆ‡
+mod.snaptap.description=æœ€åŽæŒ‰ä¸‹çš„é”®ä¼˜å…ˆ
+
+mod.gamemodedisplay.name=æ¸¸æˆæ¨¡å¼æ˜¾ç¤º
+mod.gamemodedisplay.description=æ˜¾ç¤ºä½ çš„æ¸¸æˆæ¨¡å¼
+
+mod.keystrokes.name=æŒ‰é”®æ˜¾ç¤º
+mod.keystrokes.description=æ˜¾ç¤ºæŒ‰ä¸‹çš„é”®
+
+mod.mousestrokes.name=é¼ æ ‡åŠ¨ä½œ
+mod.mousestrokes.description=æ˜¾ç¤ºé¼ æ ‡ç§»åŠ¨
+
+mod.musicinfo.name=éŸ³ä¹ä¿¡æ¯
+mod.musicinfo.description=æ˜¾ç¤ºå½“å‰æ’­æ”¾çš„éŸ³ä¹
+
+mod.hitdelayfix.name=æ”»å‡»å»¶è¿Ÿä¿®å¤
+mod.hitdelayfix.description=ä¿®å¤æ”»å‡»å»¶è¿Ÿ
+
+mod.nojumpdelay.name=æ— è·³è·ƒå»¶è¿Ÿ
+mod.nojumpdelay.description=ç§»é™¤è·³è·ƒå»¶è¿Ÿ
+
+mod.taplook.name=å¿«é€Ÿè§†è§’
+mod.taplook.description=ä¸€é”®åˆ‡æ¢è§†è§’æ–¹å‘
+
+mod.serveripdisplay.name=æœåŠ¡å™¨IPæ˜¾ç¤º
+mod.serveripdisplay.description=æ˜¾ç¤ºä½ åŠ å…¥çš„æœåŠ¡å™¨IP
+
+mod.fakefps.name=ä¼ªè£…FPS
+mod.fakefps.description=ä¼ªè£…æ˜¾ç¤ºçš„FPSæ•°å€¼
+
+mod.cpsdisplay.name=CPSæ˜¾ç¤º
+mod.cpsdisplay.description=æ˜¾ç¤ºæ¯ç§’ç‚¹å‡»æ¬¡æ•°
+
+mod.clientspoof.name=å®¢æˆ·ç«¯ä¼ªè£…
+mod.clientspoof.description=å‘æœåŠ¡å™¨ä¼ªè£…ä½ çš„å®¢æˆ·ç«¯åç§°
+
+setting.clientspoof.mode=æ¨¡å¼
+setting.clientspoof.mode.description=é€‰æ‹©å®¢æˆ·ç«¯ä¼ªè£…æ¨¡å¼
+setting.clientspoof.vanilla=åŽŸç‰ˆ
+setting.clientspoof.lunar1204=Lunar 1.20.4
+setting.clientspoof.lunar1201=Lunar 1.20.1
+setting.clientspoof.custom=è‡ªå®šä¹‰
+setting.clientspoof.null=æ— 
+setting.clientspoof.custom=è‡ªå®šä¹‰å®¢æˆ·ç«¯
+setting.clientspoof.custom.description=ç”¨äºŽä¼ªè£…çš„è‡ªå®šä¹‰å®¢æˆ·ç«¯åç§°
+
+mod.watermark.name=æ°´å°
+mod.watermark.description=æ˜¾ç¤ºè‡ªå®šä¹‰æ°´å°æ–‡æœ¬
+setting.text=æ–‡æœ¬
+setting.text.description=è‡ªå®šä¹‰æ°´å°æ–‡æœ¬
+mode.icon=å›¾æ ‡
+
+mod.arraylist.name=æ¨¡ç»„åˆ—è¡¨
+mod.arraylist.description=æ˜¾ç¤ºå·²å¯ç”¨çš„æ¨¡ç»„åˆ—è¡¨
+setting.hud=HUD
+setting.hud.description=æ˜¾ç¤ºHUDç±»åˆ«æ¨¡ç»„
+setting.render=æ¸²æŸ“
+setting.render.description=æ˜¾ç¤ºæ¸²æŸ“ç±»åˆ«æ¨¡ç»„
+setting.player=çŽ©å®¶
+setting.player.description=æ˜¾ç¤ºçŽ©å®¶ç±»åˆ«æ¨¡ç»„
+setting.other=å…¶ä»–
+setting.other.description=æ˜¾ç¤ºå…¶ä»–ç±»åˆ«æ¨¡ç»„
+setting.mode=æ¨¡å¼
+setting.mode.description=è®¾ç½®å¯¹é½æ¨¡å¼
+
+mod.imagedisplay.name=å›¾ç‰‡æ˜¾ç¤º
+mod.imagedisplay.description=åœ¨å±å¹•ä¸Šæ˜¾ç¤ºè‡ªå®šä¹‰å›¾ç‰‡
+setting.image=å›¾ç‰‡
+setting.image.description=é€‰æ‹©è¦æ˜¾ç¤ºçš„å›¾ç‰‡æ–‡ä»¶
+setting.radius=åœ†è§’
+setting.radius.description=è®¾ç½®å›¾ç‰‡åœ†è§’åŠå¾„
+setting.alpha=é€æ˜Žåº¦
+setting.alpha.description=è®¾ç½®å›¾ç‰‡é€æ˜Žåº¦
+setting.shadow=é˜´å½±
+setting.shadow.description=å¯ç”¨é˜´å½±æ•ˆæžœ
+setting.size=å¤§å°
+setting.size.description=è®¾ç½®å›¾ç‰‡å¤§å°å€æ•°
+
+mod.autotext.name=è‡ªåŠ¨æ–‡æœ¬
+mod.autotext.description=é€šè¿‡å¿«æ·é”®è‡ªåŠ¨å‘é€é¢„è®¾æ–‡æœ¬æ¶ˆæ¯
+setting.text1key=æ–‡æœ¬1å¿«æ·é”®
+setting.text1key.description=å‘é€ç¬¬ä¸€æ¡æ–‡æœ¬æ¶ˆæ¯çš„å¿«æ·é”®
+setting.text1=æ–‡æœ¬1
+setting.text1.description=è¦å‘é€çš„ç¬¬ä¸€æ¡æ–‡æœ¬æ¶ˆæ¯
+setting.text2key=æ–‡æœ¬2å¿«æ·é”®
+setting.text2key.description=å‘é€ç¬¬äºŒæ¡æ–‡æœ¬æ¶ˆæ¯çš„å¿«æ·é”®
+setting.text2=æ–‡æœ¬2
+setting.text2.description=è¦å‘é€çš„ç¬¬äºŒæ¡æ–‡æœ¬æ¶ˆæ¯
+setting.text3key=æ–‡æœ¬3å¿«æ·é”®
+setting.text3key.description=å‘é€ç¬¬ä¸‰æ¡æ–‡æœ¬æ¶ˆæ¯çš„å¿«æ·é”®
+setting.text3=æ–‡æœ¬3
+setting.text3.description=è¦å‘é€çš„ç¬¬ä¸‰æ¡æ–‡æœ¬æ¶ˆæ¯
+
+setting.lyrics.display=æ­Œè¯æ˜¾ç¤º
+setting.lyrics.display.description=æ˜¾ç¤ºå½“å‰æ’­æ”¾éŸ³ä¹çš„æ­Œè¯
+
+tips.oldanimations.title=æç¤º:
+tips.oldanimations.content=旧版动画在原生 1.21.8 构建中会以兼容模式运行，为了避免崩溃会禁用 1.8 专属行为
+
+setting.rightclick=å³é”®ç‚¹å‡»
+setting.rightclick.description=æ˜¾ç¤ºå³é”®CPS
+
+mod.namedisplay.name=åç§°æ˜¾ç¤º
+mod.namedisplay.description=æ˜¾ç¤ºä½ çš„åç§°
+
+mod.pingdisplay.name=å»¶è¿Ÿæ˜¾ç¤º
+mod.pingdisplay.description=æ˜¾ç¤ºä½ çš„ç½‘ç»œå»¶è¿Ÿ
+
+mod.weatherdisplay.name=å¤©æ°”æ˜¾ç¤º
+mod.weatherdisplay.description=æ˜¾ç¤ºä¸–ç•Œå¤©æ°”
+
+mod.ActionCameraMod.name=è¿åŠ¨ç›¸æœº
+mod.ActionCameraMod.description=è¿åŠ¨ç›¸æœº
+
+mod.playtimedisplay.name=æ¸¸æˆæ—¶é•¿æ˜¾ç¤º
+mod.playtimedisplay.description=æ˜¾ç¤ºæ¸¸æˆæ—¶é•¿
+
+mod.actioncamera.disable_first_person=ç¦ç”¨ç¬¬ä¸€äººç§°
+mod.actioncamera.disable_first_person.desc=ç¦ç”¨ç¬¬ä¸€äººç§°
+mod.actioncamera.smoothness=å¹³æ»‘åº¦
+mod.actioncamera.smoothness.desc=å¹³æ»‘åº¦è°ƒæ•´
+mod.actioncamera.max_distance=æœ€å¤§è·ç¦»
+mod.actioncamera.max_distance.desc=æœ€å¤§è·ç¦»è°ƒæ•´
+
+
+mod.zoom.name=ç¼©æ”¾
+mod.zoom.description=æ”¾å¤§è§†è§’
+
+mod.togglesprint.name=è‡ªåŠ¨ç–¾è·‘
+mod.togglesprint.description=è‡ªåŠ¨ä¿æŒç–¾è·‘çŠ¶æ€ï¼Œæ— éœ€é•¿æŒ‰æŒ‰é”®
+setting.togglesprint.toggled=è‡ªåŠ¨ç–¾è·‘
+setting.togglesprint.toggled.description=å¯ç”¨æˆ–ç¦ç”¨è‡ªåŠ¨ç–¾è·‘çŠ¶æ€
+setting.togglesprint.keybind=ç–¾è·‘æŒ‰é”®
+setting.togglesprint.keybind.description=è®¾ç½®ç”¨äºŽåˆ‡æ¢ç–¾è·‘çŠ¶æ€çš„æŒ‰é”®
+
+mod.overlayeditor.name=è¦†ç›–ç¼–è¾‘å™¨
+mod.overlayeditor.description=ç¼–è¾‘è¦†ç›–å±‚
+
+mod.discordrpc.name=Discord RPC
+mod.discordrpc.description=å¯ç”¨Discordåœ¨çº¿çŠ¶æ€
+
+mod.weatherchanger.name=å¤©æ°”æ›´æ”¹
+mod.weatherchanger.description=æ›´æ”¹å¤©æ°”
+
+mod.timechanger.name=æ—¶é—´æ›´æ”¹
+mod.timechanger.description=æ›´æ”¹ä¸–ç•Œæ—¶é—´
+
+mod.freelook.name=è‡ªç”±è§†è§’
+mod.freelook.description=å¯åœ¨ä¸æ”¹å˜ç§»åŠ¨æ–¹å‘çš„æƒ…å†µä¸‹è½¬åŠ¨è§†è§’
+
+mod.clock.name=æ—¶é’Ÿ
+mod.clock.description=æ˜¾ç¤ºå½“å‰æ—¶é—´
+
+mod.memoryusage.name=å†…å­˜ä½¿ç”¨
+mod.memoryusage.description=æ˜¾ç¤ºMinecraftå†…å­˜ä½¿ç”¨æƒ…å†µ
+
+mod.bedwarsstatsoverlay.name=èµ·åºŠæˆ˜äº‰ç»Ÿè®¡è¦†ç›–
+mod.bedwarsstatsoverlay.description=æ˜¾ç¤ºèµ·åºŠæˆ˜äº‰ç»Ÿè®¡æ•°æ®
+
+mod.oldanimations.name=æ—§ç‰ˆåŠ¨ç”»
+mod.oldanimations.description=æ¢å¤1.7ç‰ˆæœ¬çš„åŠ¨ç”»
+
+mod.hypixel.name=Hypixel
+mod.hypixel.description=ä¸ºHypixelæä¾›å®žç”¨åŠŸèƒ½
+setting.hypixel.apikey=APIå¯†é’¥
+setting.hypixel.apikey.description=Hypixel APIå¯†é’¥ (å¯åœ¨ developer.hypixel.net æˆ– winstreak.ws DiscordèŽ·å–)
+
+mod.particles.name=ç²’å­
+mod.particles.description=è‡ªå®šä¹‰ç²’å­æ•ˆæžœ
+
+mod.bloodparticles.name=è¡€æ¶²ç²’å­
+mod.bloodparticles.description=æ·»åŠ è¡€æ¶²æ•ˆæžœ
+
+mod.projectiletrail.name=æŠ•æŽ·ç‰©è½¨è¿¹
+mod.projectiletrail.description=æ˜¾ç¤ºæŠ•æŽ·ç‰©åŽçš„æ•ˆæžœ
+
+mod.musicwaveform.name=éŸ³ä¹æ³¢å½¢
+mod.musicwaveform.description=æ˜¾ç¤ºå½“å‰æ’­æ”¾éŸ³ä¹çš„æ³¢å½¢
+
+mod.speedometer.name=é€Ÿåº¦æ˜¾ç¤º
+mod.speedometer.description=æ˜¾ç¤ºçŽ©å®¶é€Ÿåº¦(BPS)
+
+mod.potionstatus.name=è¯æ°´çŠ¶æ€
+mod.potionstatus.description=æ˜¾ç¤ºå½“å‰çš„è¯æ°´æ•ˆæžœ
+setting.compact=ç´§å‡‘æ¨¡å¼
+setting.compact.description=ä»¥ç´§å‡‘å¸ƒå±€æ˜¾ç¤ºè¯æ°´æ•ˆæžœ
+
+mod.autogg.name=è‡ªåŠ¨GG
+mod.autogg.description=æ¸¸æˆç»“æŸæ—¶è‡ªåŠ¨å‘é€â€œggâ€
+setting.delay=å»¶è¿Ÿ  
+setting.delay.description=æ¶ˆæ¯å‘é€å»¶è¿Ÿ  
+setting.message=æ¶ˆæ¯  
+setting.message.description=è‡ªå®šä¹‰å‘é€æ¶ˆæ¯  
+setting.hypixel=Hypixel  
+setting.hypixel.description=Hypixelæ¨¡å¼
+
+mod.customhand.name=è‡ªå®šä¹‰æ‰‹éƒ¨
+mod.customhand.description=æ›´æ”¹æ‰‹éƒ¨ä½ç½®ã€æ¯”ä¾‹ç­‰
+
+mod.bossbar.name=Bossè¡€æ¡
+mod.bossbar.description=è‡ªå®šä¹‰Bossè¡€æ¡
+
+mod.systemsettings.name=ç³»ç»Ÿè®¾ç½®
+mod.systemsettings.description=è®¾ç½®ç³»ç»Ÿç»†èŠ‚
+
+mod.fullbright.name=å…¨äº®
+mod.fullbright.description=å¢žå¼ºè§†è§’äº®åº¦
+
+
+mod.forcemainhand.name=å¼ºåˆ¶ä¸»æ‰‹
+mod.forcemainhand.description=å¼ºåˆ¶è®¾ç½®ä¸»æ‰‹
+
+setting.superbooster.description=å‡çš„æ›´å¤š
+setting.superbooster=è¶…çº§æå‡
+
+setting.darkmode=æ·±è‰²æ¨¡å¼
+setting.darkmode.description=å¯ç”¨æ·±è‰²æ¨¡å¼
+setting.keybind=å¿«æ·é”®
+setting.keybind.description=è®¾ç½®å¿«æ·é”®
+
+setting.font=å­—ä½“
+setting.font.description=æ›´æ”¹å®¢æˆ·ç«¯å­—ä½“
+font.default=é»˜è®¤
+font.microsoft_yahei=å¾®è½¯é›…é»‘
+font.noto_sans=æ€æºé»‘ä½“
+custom.font=%s
+
+mod.watermark.show_icon=æ˜¾ç¤ºLogo
+mod.watermark.show_icon.description=æ˜¾ç¤ºå®¢æˆ·ç«¯Logo
+mod.watermark.show_text=æ˜¾ç¤ºæ–‡å­—
+mod.watermark.show_text.description=æ˜¾ç¤ºè®¾å®šçš„æ–‡å­—
+
+mod.watermark.show_icon1.description=æ˜¾ç¤ºå›¾æ ‡
+mod.watermark.show_icon1=æ˜¾ç¤ºå›¾æ ‡
+mod.watermark.show_text1.description=æ˜¾ç¤ºæ–‡å­—
+
+setting.cover.animation=å°é¢åŠ¨ç”»
+setting.cover.animation.description=ç²’å­æ•ˆæžœä¸Žå°é¢è„‰å†²åŠ¨ç”»
+
+mod.armourstats.name=è£…å¤‡æ˜¾ç¤º
+mod.armourstats.description=æ˜¾ç¤ºè£…å¤‡
+
+setting.icon=å›¾æ ‡
+setting.background=èƒŒæ™¯
+setting.background.description=å¼€/å…³æ™®é€šæ¨¡å¼ä¸‹çš„ä¿¡æ¯èƒŒæ™¯
+setting.background1.description=å¼€/å…³ä¿¡æ¯èƒŒæ™¯
+setting.icon.description=è®¾ç½®æ˜¾ç¤ºçš„å›¾æ ‡
+setting.color=é¢œè‰²
+setting.color.description=é€‰æ‹©é¢œè‰²
+setting.blur=æ¨¡ç³Š
+setting.blur.description=è®¾ç½®æ¨¡ç³Šæ•ˆæžœ
+setting.design=è®¾è®¡
+setting.design.description=è®¾ç½®è®¾è®¡é£Žæ ¼
+setting.blurintensity=æ¨¡ç³Šå¼ºåº¦
+setting.blurintensity.description=è®¾ç½®æ¨¡ç³Šæ•ˆæžœçš„å¼ºåº¦
+setting.language=è¯­è¨€
+setting.language.description=é€‰æ‹©ç•Œé¢è¯­è¨€
+setting.maxtick=æœ€å¤§åˆ»
+setting.maxtick.description=è®¾ç½®æœ€å¤§åˆ»æ•°
+setting.spacekey=ç©ºæ ¼é”®
+setting.spacekey.description=æ˜¾ç¤ºç©ºæ ¼é”®
+setting.unmarked=æœªæ ‡è®°
+setting.unmarked.description=éšè—æ ‡è®°
+setting.snaptapcompatibility=å¿«åˆ‡å…¼å®¹æ€§
+setting.snaptapcompatibility.description=åæ˜ å¿«åˆ‡é‡Šæ”¾çš„æŒ‰é”®
+setting.type=ç±»åž‹
+setting.type.description=è®¾ç½®ç±»åž‹
+setting.cover=è¦†ç›–
+setting.simple=ç®€çº¦
+setting.normal=æ™®é€š
+setting.perspective=è§†è§’
+setting.perspective.description=è®¾ç½®è§†è§’æ–¹å‘
+setting.front=å‰æ–¹
+setting.behind=åŽæ–¹
+setting.toggle=åˆ‡æ¢
+setting.toggle.description=æ›´æ”¹ä¸ºåˆ‡æ¢æ¨¡å¼
+setting.refreshtime=åˆ·æ–°æ—¶é—´
+setting.refreshtime.description=è®¾ç½®åˆ·æ–°æ—¶é—´
+setting.scroll=æ»šåŠ¨
+setting.zoom.scroll.description=ä½¿ç¼©æ”¾å¯æ»šåŠ¨
+setting.smoothzoom=å¹³æ»‘ç¼©æ”¾
+setting.smoothzoom.description=ä½¿ç¼©æ”¾å¹³æ»‘
+setting.zoomspeed=ç¼©æ”¾é€Ÿåº¦
+setting.zoomspeed.description=æ›´æ”¹ç¼©æ”¾åŠ¨ç”»é€Ÿåº¦
+setting.zoomfactor=ç¼©æ”¾æ¯”ä¾‹
+setting.zoomfactor.description=æ›´æ”¹ç¼©æ”¾æ¯”ä¾‹
+setting.smoothcamera=å¹³æ»‘æ‘„åƒå¤´
+setting.smoothcamera.description=å¹³æ»‘ç§»åŠ¨æ‘„åƒå¤´
+setting.clearwater=æ¸…é™¤æ°´é¢
+setting.clearwater.description=ç§»é™¤æ°´é¢è¦†ç›–
+setting.clearfire=æ¸…é™¤ç«ç„°
+setting.clearfire.description=ç§»é™¤ç«ç„°è¦†ç›–
+setting.weather=å¤©æ°”
+setting.weather.description=è®¾ç½®å¤©æ°”
+setting.clear=æ™´æœ—
+setting.rain=é›¨å¤©
+setting.storm=é£Žæš´
+setting.snow=é›ªå¤©
+setting.time=æ—¶é—´
+setting.time.description=è®¾ç½®æ—¶é—´
+setting.max=æœ€å¤§
+setting.max.description=è®¾ç½®æœ€å¤§å€¼
+setting.oldbreaking=æ—§ç‰ˆç ´å
+setting.oldbreaking.description=æ¢å¤å‰‘æˆ–è¿›é£Ÿæ—¶çš„æ ¼æŒ¡åŠ¨ç”»
+setting.disableattackcooldown=ç¦ç”¨æ”»å‡»å†·å´
+setting.disableattackcooldown.description=é˜²æ­¢å‰‘åœ¨æ”»å‡»æ—¶è¿›å…¥å†·å´
+setting.oldpvpsounds=æ—§ç‰ˆPVPéŸ³æ•ˆ
+setting.oldpvpsounds.description=ç¦ç”¨æ–°ç‰ˆPVPéŸ³æ•ˆ
+setting.oldrod=æ—§ç‰ˆé±¼ç«¿
+setting.oldrod.description=æ¢å¤æ—§ç‰ˆé±¼ç«¿
+setting.oldbow=æ—§ç‰ˆå¼“
+setting.oldbow.description=æ¢å¤æ—§ç‰ˆå¼“
+setting.disableheartflash=ç¦ç”¨å¿ƒè·³é—ªçƒ
+setting.disableheartflash.description=ç¦ç”¨å¿ƒè·³é—ªçƒå¹¶æ¢å¤1.7ç‰ˆæœ¬æ•ˆæžœ
+setting.levelhead=ç­‰çº§æ˜¾ç¤º
+setting.levelhead.description=åœ¨åç‰Œä¸Šæ˜¾ç¤ºHypixelç­‰çº§
+setting.autotip=è‡ªåŠ¨æç¤º
+setting.autotip.description=è‡ªåŠ¨åŒ–æç¤º
+setting.alwayssharpness=å§‹ç»ˆé”åˆ©
+setting.alwayssharpness.description=å§‹ç»ˆç”Ÿæˆé”åˆ©æ•ˆæžœ
+setting.alwayscriticals=å§‹ç»ˆæš´å‡»
+setting.alwayscriticals.description=å§‹ç»ˆç”Ÿæˆæš´å‡»æ•ˆæžœ
+setting.sharpness=é”åˆ©
+setting.sharpness.description=å¯ç”¨é”åˆ©æ•ˆæžœ
+setting.criticals=æš´å‡»
+setting.criticals.description=å¯ç”¨æš´å‡»æ•ˆæžœ
+setting.sharpnessamount=é”åˆ©æ•ˆæžœé‡
+setting.sharpnessamount.description=è®¾ç½®é”åˆ©æ•ˆæžœçš„é‡
+setting.criticalsamount=æš´å‡»æ•ˆæžœé‡
+setting.criticalsamount.description=è®¾ç½®æš´å‡»æ•ˆæžœçš„é‡
+setting.sound=å£°éŸ³
+setting.sound.description=å¯ç”¨å£°éŸ³
+setting.multiplier=å€çŽ‡
+setting.multiplier.description=è®¾ç½®å€çŽ‡
+setting.blacksmoke=é»‘è‰²çƒŸé›¾
+setting.fire=ç«ç„°
+setting.greenstar=ç»¿è‰²æ˜Ÿæ˜Ÿ
+setting.hearts=çˆ±å¿ƒ
+setting.magic=é­”æ³•
+setting.musicnote=éŸ³ç¬¦
+setting.slime=å²èŽ±å§†
+setting.spark=ç«èŠ±
+setting.swirl=æ—‹æ¶¡
+setting.whitesmoke=ç™½è‰²çƒŸé›¾
+setting.effect=æ•ˆæžœ
+setting.effect.description=è®¾ç½®æ•ˆæžœç±»åž‹
+setting.x=Xåæ ‡
+setting.x.description=è®¾ç½®Xåæ ‡ä½ç½®
+setting.y=Yåæ ‡
+setting.y.description=è®¾ç½®Yåæ ‡ä½ç½®
+setting.z=Zåæ ‡
+setting.z.description=è®¾ç½®Zåæ ‡ä½ç½®
+setting.scale=æ¯”ä¾‹
+setting.scale.description=è®¾ç½®æ¯”ä¾‹
+setting.vanillaposition=åŽŸç‰ˆä½ç½®
+setting.vanillaposition.description=è®¾ç½®ä¸ºåŽŸç‰ˆä½ç½®
+setting.blurtype=æ¨¡ç³Šç±»åž‹
+setting.blurtype.description=è®¾ç½®æ¨¡ç³Šç±»åž‹
+setting.fastblur=å¿«é€Ÿæ¨¡ç³Š
+setting.normalblur=æ™®é€šæ¨¡ç³Š
+setting.ytdlppath=Ytdlpè·¯å¾„
+setting.ytdlppath.description=è®¾ç½®ytdlpè·¯å¾„
+setting.ffmpegpath=FFmpegè·¯å¾„
+setting.ffmpegpath.description=è®¾ç½®ffmpegè·¯å¾„
+setting.ytdlpcommand=Ytdlpå‘½ä»¤
+setting.ytdlpcommand.description=è®¾ç½®ytdlpå‘½ä»¤
+setting.gamma=ä¼½é©¬
+setting.gamma.description=è®¾ç½®ä¼½é©¬å€¼
+setting.opacity=ä¸é€æ˜Žåº¦
+setting.opacity.description=è®¾ç½®ä¸é€æ˜Žåº¦
+setting.left=å·¦
+setting.right=å³
+
