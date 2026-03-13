@@ -1,46 +1,42 @@
-## SoarClient-Fork
-- This is not an official SoarClient repository
-- If you want to see the original Soar repository, please go to the [SoarClient repo](https://www.github.com/Soar-Client/SoarClient) 
-- it is a SoarClient's fork 
-- We will add more Modules and support
+## NewSaruClient
+- This is an unofficial repository for NewSaruClient.
+- This fork adds custom modules and ongoing support.
 
 # License
-- **When you use this client, it will automatically be considered as your agreement to the MIT License**
-- **If you want to use this client to record videos or make modifications, please include a link to the source repository**
-  
-# Update stopped(I guess)
+- **Using this client is considered acceptance of the MIT License.**
+- **If you use this client in videos or modifications, please include a link to the source repository.**
 
-## Build Instructions 
+# Update stopped (I guess)
 
-### Prerequisites 
+## Build Instructions
+
+### Prerequisites
 
 - **Java 21** or higher
-- **Git** (for cloning the repository
+- **Git** (for cloning the repository)
 
-## Build Commands 
+## Build Commands
 #### Linux/macOS:
 ```bash
-# Clone the repository  
-git clone https://github.com/Eatgrapes/SoarClient-fork.git  
-cd SoarClient-fork  
-  
-# Grant execute permission  
-chmod +x gradlew  
-  
-# Build the project  
+# Clone the repository
+git clone https://github.com/isntsaru/isntsaru.git
+cd isntsaru
+
+# Grant execute permission
+chmod +x gradlew
+
+# Build the project
 ./gradlew build
 ```
 #### Windows:
 ```bash
-# Clone the repository  
-git clone https://github.com/Eatgrapes/SoarClient-fork.git  
-cd SoarClient-fork  
-  
-# Build the project  
-gradlew.bat build
+# Clone the repository
+git clone https://github.com/isntsaru/isntsaru.git
+cd isntsaru
+
+# Build the project
+gradlew.bat build
 ```
-### Build Output 
+### Build Output
 
-After building, the JAR files will be located in the **build/libs/** directory 
-
-
+After building, the JAR files will be located in the **build/libs/** directory.
