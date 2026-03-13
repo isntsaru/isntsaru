@@ -8,6 +8,7 @@ import com.soarclient.event.impl.Render3DEvent;
 import com.soarclient.management.mod.impl.hud.ModernHotBarMod;
 import com.soarclient.management.mod.impl.hud.PotionStatusMod;
 import com.soarclient.management.mod.impl.player.OldAnimationsMod;
+import com.soarclient.utils.render.GlStateSnapshot;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
@@ -45,8 +46,8 @@ public class MixinInGameHud {
     @Inject(method = "renderMainHud", at = @At("TAIL"))
     private void renderMainHud(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
         float tickProgress = tickCounter.getTickProgress(false);
-        EventBus.getInstance().post(new Render3DEvent(tickProgress, context));
-        EventBus.getInstance().post(new RenderGameOverlayEvent(context));
+        runWithRestoredGlState(() -> EventBus.getInstance().post(new Render3DEvent(tickProgress, context)));
+        runWithRestoredGlState(() -> EventBus.getInstance().post(new RenderGameOverlayEvent(context)));
     }
 
     @Inject(method = "renderStatusEffectOverlay", at = @At("HEAD"), cancellable = true)
@@ -60,9 +61,18 @@ public class MixinInGameHud {
     @Inject(method = "renderHotbar", at = @At("HEAD"), cancellable = true)
     private void onRenderHotbar(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
         RenderHotbarEvent event = new RenderHotbarEvent(context, tickCounter.getTickProgress(false));
-        EventBus.getInstance().post(event);
+        runWithRestoredGlState(() -> EventBus.getInstance().post(event));
         if (event.isCancelled()) {
             ci.cancel();
+        }
+    }
+
+    private static void runWithRestoredGlState(Runnable action) {
+        GlStateSnapshot state = GlStateSnapshot.capture();
+        try {
+            action.run();
+        } finally {
+            state.restore();
         }
     }
 

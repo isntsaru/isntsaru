@@ -9,11 +9,13 @@ import com.soarclient.gui.api.page.SimplePage;
 import com.soarclient.management.color.api.ColorPalette;
 import com.soarclient.management.config.ConfigType;
 import com.soarclient.management.mod.impl.settings.ModMenuSettings;
+import com.soarclient.shader.impl.KawaseBlur;
 import com.soarclient.skia.Skia;
 import com.soarclient.ui.component.Component;
 import com.soarclient.utils.Multithreading;
 import com.soarclient.utils.render.RenderStateDiagnostics;
 import com.soarclient.utils.render.WorldRenderStateRestorer;
+import io.github.humbleui.skija.SurfaceOrigin;
 import net.minecraft.client.gui.screen.Screen;
 import org.lwjgl.glfw.GLFW;
 
@@ -33,6 +35,8 @@ public abstract class SoarGui extends SimpleSoarGui {
     private Screen nextScreen;
     private boolean screenChangePending;
     private Screen pendingScreen;
+    private int pendingScreenDelayFrames;
+    private boolean initialized;
 
     public SoarGui(boolean mcScale) {
         super(mcScale);
@@ -46,14 +50,47 @@ public abstract class SoarGui extends SimpleSoarGui {
 
     @Override
     public void init() {
-        lastPage = null;
-        nextScreen = null;
-        screenChangePending = false;
-        pendingScreen = null;
-        setPageSize(currentPage);
-        inOutAnimation = new EaseEmphasizedDecelerate(Duration.EXTRA_LONG_1, 0, 1);
+        Animation previousAnimation = inOutAnimation;
+        Screen previousNextScreen = nextScreen;
+        boolean previousScreenChangePending = screenChangePending;
+        Screen previousPendingScreen = pendingScreen;
+        int previousPendingScreenDelayFrames = pendingScreenDelayFrames;
+        boolean wasInitialized = initialized;
+
+        if (!wasInitialized) {
+            lastPage = null;
+            nextScreen = null;
+            screenChangePending = false;
+            pendingScreen = null;
+            pendingScreenDelayFrames = 0;
+        }
+
+        if (currentPage != null) {
+            setPageSize(currentPage);
+        }
+        if (lastPage != null) {
+            setPageSize(lastPage);
+        }
+
+        if (!wasInitialized || previousAnimation == null) {
+            inOutAnimation = new EaseEmphasizedDecelerate(Duration.EXTRA_LONG_1, 0, 1);
+        } else {
+            inOutAnimation = new EaseEmphasizedDecelerate(Duration.MEDIUM_1, previousAnimation.getValue(),
+                    previousAnimation.getEnd());
+            nextScreen = previousNextScreen;
+            screenChangePending = previousScreenChangePending;
+            pendingScreen = previousPendingScreen;
+            pendingScreenDelayFrames = previousPendingScreenDelayFrames;
+        }
+
         closable = true;
-        currentPage.init();
+        if (currentPage != null) {
+            currentPage.init();
+        }
+        if (lastPage != null) {
+            lastPage.init();
+        }
+        initialized = true;
     }
 
     public void setPageSize(SimplePage p) {
@@ -68,7 +105,12 @@ public abstract class SoarGui extends SimpleSoarGui {
 
         ColorPalette palette = Soar.getInstance().getColorManager().getPalette();
 
-        Skia.setAlpha((int) (inOutAnimation.getValue() * 255));
+        if (ModMenuSettings.getInstance().getBlurSetting().isEnabled() && KawaseBlur.GUI_BLUR.isTextureReady()) {
+            Skia.drawImage(KawaseBlur.GUI_BLUR.getTexture(), 0, 0, client.getWindow().getWidth(),
+                    client.getWindow().getHeight(), inOutAnimation.getValue(), SurfaceOrigin.BOTTOM_LEFT);
+        }
+
+        Skia.setAlpha(getX(), getY(), getWidth(), getHeight(), (int) (inOutAnimation.getValue() * 255));
         Skia.scale(getX(), getY(), getWidth(), getHeight(), 2 - inOutAnimation.getValue());
 
         final float borderRadius;
@@ -127,6 +169,7 @@ public abstract class SoarGui extends SimpleSoarGui {
         if (inOutAnimation.getEnd() == 0 && inOutAnimation.isFinished() && !screenChangePending) {
             pendingScreen = nextScreen;
             screenChangePending = true;
+            pendingScreenDelayFrames = 0;
             nextScreen = null;
         }
     }
@@ -206,14 +249,28 @@ public abstract class SoarGui extends SimpleSoarGui {
         close(null);
     }
 
-    void applyPendingScreenChange() {
+    boolean shouldSkipUiRender() {
+        return screenChangePending;
+    }
+
+    void tickPendingScreenChange() {
         if (!screenChangePending) {
             return;
         }
 
+        if (pendingScreenDelayFrames > 0) {
+            pendingScreenDelayFrames--;
+            return;
+        }
+
+        applyPendingScreenChange();
+    }
+
+    private void applyPendingScreenChange() {
         Screen screenToOpen = pendingScreen;
         pendingScreen = null;
         screenChangePending = false;
+        pendingScreenDelayFrames = 0;
 
         if (screenToOpen == null) {
             WorldRenderStateRestorer.restoreForWorldResume();
@@ -289,4 +346,6 @@ public abstract class SoarGui extends SimpleSoarGui {
 
     public abstract float getHeight();
 }
+
+
 

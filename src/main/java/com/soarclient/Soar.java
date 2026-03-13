@@ -25,6 +25,7 @@ public class Soar {
     private final String version = "8.0";
 
     private long launchTime;
+    private boolean started;
 
     private ModManager modManager;
     private ColorManager colorManager;
@@ -36,7 +37,11 @@ public class Soar {
     private HypixelManager hypixelManager;
     private CapeManager capeManager;
 
-    public void start() {
+    public synchronized void start() {
+        if (started) {
+            return;
+        }
+
         Fonts.loadAll();
         FileLocation.init();
         // I18n.setLanguage(Language.ENGLISH); // it is dead
@@ -57,6 +62,7 @@ public class Soar {
         EventBus.getInstance().register(new SoarHandler());
         EventBus.getInstance().register(new PacketHandler());
         EventBus.getInstance().register(new Delta());
+        started = true;
     }
 
     public static Soar getInstance() {
@@ -73,6 +79,10 @@ public class Soar {
 
     public long getLaunchTime() {
         return launchTime;
+    }
+
+    public boolean isStarted() {
+        return started;
     }
 
     public ModManager getModManager() {

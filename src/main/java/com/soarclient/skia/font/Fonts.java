@@ -1,8 +1,11 @@
 package com.soarclient.skia.font;
 
 import com.soarclient.management.mod.impl.settings.ModMenuSettings;
-import com.soarclient.utils.language.I18n;
-import io.github.humbleui.skija.*;
+import io.github.humbleui.skija.Data;
+import io.github.humbleui.skija.Font;
+import io.github.humbleui.skija.FontMgr;
+import io.github.humbleui.skija.FontStyle;
+import io.github.humbleui.skija.Typeface;
 import net.minecraft.client.MinecraftClient;
 
 import java.io.File;
@@ -38,8 +41,7 @@ public class Fonts {
 
             customFonts.clear();
             File[] fontFiles = fontDir.listFiles((dir, name) ->
-                name.toLowerCase().endsWith(".ttf") ||
-                    name.toLowerCase().endsWith(".otf"));
+                    name.toLowerCase().endsWith(".ttf") || name.toLowerCase().endsWith(".otf"));
 
             if (fontFiles != null) {
                 FontMgr fontMgr = FontMgr.getDefault();
@@ -52,19 +54,18 @@ public class Fonts {
                         if (typeface != null) {
                             String fontName = fontFile.getName();
                             customFonts.put(fontName, typeface);
-                            System.out.println("Loaded custom font: " + fontName); // 添加日志
                         }
                     } catch (Exception e) {
                         System.err.println("Failed to load font: " + fontFile.getName() + ", error: " + e.getMessage());
                     }
                 }
-                System.out.println("Total custom fonts loaded: " + customFonts.size()); // 添加日志
             }
         } catch (Exception e) {
             System.err.println("Failed to load custom fonts: " + e.getMessage());
             e.printStackTrace();
         }
     }
+
     private static Font createSystemFont(String familyName, float size) {
         try {
             Typeface typeface = fontMgr.matchFamilyStyle(familyName, NORMAL_STYLE);
@@ -106,7 +107,6 @@ public class Fonts {
             }
             fontNames.add(fontName);
         }
-        System.out.println("Available custom fonts: " + fontNames);
         return fontNames.toArray(new String[0]);
     }
 
@@ -127,7 +127,6 @@ public class Fonts {
                 }
             }
 
-            // try system font
             switch (selectedFont) {
                 case "font.microsoft_yahei":
                     return createSystemFont("Microsoft YaHei", size);
@@ -138,7 +137,6 @@ public class Fonts {
                     }
                     return font != null ? font : FontHelper.load(REGULAR, size);
                 default:
-                    // if not found,return regular Font
                     return FontHelper.load(REGULAR, size);
             }
         } catch (Exception e) {

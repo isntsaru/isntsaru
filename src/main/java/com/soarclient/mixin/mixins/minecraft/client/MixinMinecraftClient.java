@@ -17,9 +17,11 @@ import com.soarclient.event.EventBus;
 import com.soarclient.event.client.ClientTickEvent;
 import com.soarclient.event.client.GameLoopEvent;
 import com.soarclient.gui.api.SimpleSoarGui;
+import com.soarclient.gui.overlay.SoarSplashOverlay;
 import com.soarclient.management.config.ConfigType;
 import com.soarclient.management.mod.impl.player.HitDelayFixMod;
 import com.soarclient.management.mod.impl.player.OldAnimationsMod;
+import com.soarclient.mixin.mixins.minecraft.client.gui.SplashOverlayAccessor;
 import com.soarclient.mixin.interfaces.IMixinLivingEntity;
 import com.soarclient.mixin.interfaces.IMixinMinecraftClient;
 import com.soarclient.shader.impl.KawaseBlur;
@@ -29,7 +31,9 @@ import com.soarclient.utils.render.RenderStateDiagnostics;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.RunArgs;
+import net.minecraft.client.gui.screen.Overlay;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.SplashOverlay;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
 import net.minecraft.client.option.GameOptions;
@@ -73,6 +77,9 @@ public abstract class MixinMinecraftClient implements IMixinMinecraftClient {
     public ClientPlayerEntity player;
 
     @Shadow
+    private Overlay overlay;
+
+    @Shadow
     public abstract String getWindowTitle();
 
     @Unique
@@ -85,7 +92,9 @@ public abstract class MixinMinecraftClient implements IMixinMinecraftClient {
 
     @Inject(method = "stop", at = @At("HEAD"))
     public void onStop(CallbackInfo ci) {
-        Soar.getInstance().getConfigManager().save(ConfigType.MOD);
+        if (Soar.getInstance().isStarted()) {
+            Soar.getInstance().getConfigManager().save(ConfigType.MOD);
+        }
     }
 
     @Inject(method = "handleBlockBreaking", at = @At("HEAD"), cancellable = true)
@@ -122,12 +131,6 @@ public abstract class MixinMinecraftClient implements IMixinMinecraftClient {
                 + getWindowTitle());
     }
 
-    @Inject(method = "<init>", at = @At("TAIL"))
-    public void init(CallbackInfo ci) {
-        SkiaContext.createSurface(window.getFramebufferWidth(), window.getFramebufferHeight());
-        Soar.getInstance().start();
-    }
-
     @Inject(method = "setScreen", at = @At("HEAD"))
     private void onSetScreen(Screen screen, CallbackInfo ci) {
         Skia.invalidateTextureCache();
@@ -152,6 +155,16 @@ public abstract class MixinMinecraftClient implements IMixinMinecraftClient {
         }
     }
 
+    @Inject(method = "setOverlay", at = @At("HEAD"), cancellable = true)
+    private void onSetOverlay(Overlay overlay, CallbackInfo ci) {
+        if (overlay instanceof SplashOverlay splashOverlay && !(overlay instanceof SoarSplashOverlay)) {
+            SplashOverlayAccessor accessor = (SplashOverlayAccessor) splashOverlay;
+            this.overlay = new SoarSplashOverlay((MinecraftClient) (Object) this, accessor.soar$getReload(),
+                accessor.soar$getExceptionHandler(), accessor.soar$isReloading());
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "tick", at = @At("HEAD"))
     public void onClientTick(CallbackInfo ci) {
         EventBus.getInstance().post(new ClientTickEvent());
@@ -167,15 +180,8 @@ public abstract class MixinMinecraftClient implements IMixinMinecraftClient {
         Skia.invalidateTextureCache();
         SkiaContext.invalidateSurface();
         SkiaContext.createSurface(window.getFramebufferWidth(), window.getFramebufferHeight());
-
-        MinecraftClient client = MinecraftClient.getInstance();
-        boolean worldRenderingAvailable = client.getOverlay() == null && client.world != null && client.player != null;
-        KawaseBlur.GUI_BLUR.clearDisplayAndCapture();
-        if (worldRenderingAvailable) {
-            KawaseBlur.INGAME_BLUR.markCaptureDirtyRetainDisplay();
-        } else {
-            KawaseBlur.INGAME_BLUR.clearDisplayAndCapture();
-        }
+        KawaseBlur.GUI_BLUR.resize();
+        KawaseBlur.INGAME_BLUR.resize();
     }
 
     @Override
@@ -193,3 +199,4 @@ public abstract class MixinMinecraftClient implements IMixinMinecraftClient {
         return screen == null ? "null" : screen.getClass().getSimpleName();
     }
 }
+

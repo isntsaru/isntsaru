@@ -1,5 +1,6 @@
 package com.soarclient.mixin.mixins.minecraft.client.render;
 
+import com.soarclient.Soar;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -11,6 +12,7 @@ import com.soarclient.event.client.RenderSkiaEvent;
 import com.soarclient.event.client.RenderSkiaPostEvent;
 import com.soarclient.management.mod.impl.player.ZoomMod;
 import com.soarclient.management.mod.impl.settings.HUDModSettings;
+import com.soarclient.management.mod.impl.settings.ModMenuSettings;
 import com.soarclient.shader.impl.KawaseBlur;
 import com.soarclient.skia.Skia;
 import com.soarclient.skia.context.SkiaContext;
@@ -38,9 +40,10 @@ public class MixinGameRenderer {
         boolean overlayActive = client.getOverlay() != null;
         boolean worldRenderingAvailable = !overlayActive && client.world != null && client.player != null;
         boolean gameplayHudActive = worldRenderingAvailable && client.currentScreen == null;
+        HUDModSettings hudSettings = HUDModSettings.getInstance();
 
-        if (HUDModSettings.getInstance().getBlurSetting().isEnabled() && gameplayHudActive) {
-            KawaseBlur.INGAME_BLUR.draw((int) HUDModSettings.getInstance().getBlurIntensitySetting().getValue());
+        if (hudSettings != null && hudSettings.getBlurSetting().isEnabled() && gameplayHudActive) {
+            KawaseBlur.INGAME_BLUR.draw((int) hudSettings.getBlurIntensitySetting().getValue());
         } else if (worldRenderingAvailable) {
             KawaseBlur.INGAME_BLUR.markCaptureDirtyRetainDisplay();
         } else {
@@ -63,8 +66,16 @@ public class MixinGameRenderer {
         boolean overlayActive = client.getOverlay() != null;
         boolean worldRenderingAvailable = !overlayActive && client.world != null && client.player != null;
         boolean gameplayHudActive = worldRenderingAvailable && client.currentScreen == null;
+        boolean guiScreenActive = worldRenderingAvailable && client.currentScreen != null;
+        ModMenuSettings modMenuSettings = ModMenuSettings.getInstance();
 
-        KawaseBlur.GUI_BLUR.clearDisplayAndCapture();
+        if (modMenuSettings != null && modMenuSettings.getBlurSetting().isEnabled() && guiScreenActive) {
+            KawaseBlur.GUI_BLUR.draw((int) modMenuSettings.getBlurIntensitySetting().getValue());
+        } else if (worldRenderingAvailable) {
+            KawaseBlur.GUI_BLUR.markCaptureDirtyRetainDisplay();
+        } else {
+            KawaseBlur.GUI_BLUR.clearDisplayAndCapture();
+        }
 
         if (gameplayHudActive) {
             SkiaContext.draw((context) -> {
@@ -79,6 +90,10 @@ public class MixinGameRenderer {
     @Inject(method = "render", at = @At("TAIL"))
     private void logWorldResumeFrameEnd(RenderTickCounter tickCounter, boolean tick, CallbackInfo ci) {
         MinecraftClient client = MinecraftClient.getInstance();
+        if (!Soar.getInstance().isStarted()) {
+            Soar.getInstance().start();
+        }
+
         if (client.currentScreen == null && client.world != null && client.player != null) {
             RenderStateDiagnostics.logPendingWorldResume("frame-end");
         }

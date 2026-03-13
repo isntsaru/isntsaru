@@ -8,8 +8,11 @@ import net.minecraft.client.texture.GlTexture;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL30C;
+import org.lwjgl.opengl.GL33;
 
 public final class WorldRenderStateRestorer {
+
+    private static final int UI_TEXTURE_UNIT_COUNT = 12;
 
     private WorldRenderStateRestorer() {
     }
@@ -37,8 +40,22 @@ public final class WorldRenderStateRestorer {
         GlStateManager._disableBlend();
         GlStateManager._enableDepthTest();
         GL11.glDepthMask(true);
+        GL11.glClearColor(0F, 0F, 0F, 0F);
         GL11.glColorMask(true, true, true, true);
         GlStateManager._enableCull();
+        GlStateManager._activeTexture(GL13.GL_TEXTURE0);
+    }
+
+    public static void restoreAfterUiFrame() {
+        restoreForWorldResume();
+        GlStateManager._glUseProgram(0);
+
+        for (int i = 0; i < UI_TEXTURE_UNIT_COUNT; i++) {
+            GlStateManager._activeTexture(GL13.GL_TEXTURE0 + i);
+            GlStateManager._bindTexture(0);
+            GL33.glBindSampler(i, 0);
+        }
+
         GlStateManager._activeTexture(GL13.GL_TEXTURE0);
     }
 

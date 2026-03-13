@@ -130,9 +130,15 @@ public class Skia {
 			SurfaceOrigin origin) {
 
 		if (imageHelper.load(textureId, width, height, origin)) {
+			Image image = imageHelper.get(textureId);
+			if (image == null) {
+				return;
+			}
+
 			Paint paint = new Paint();
 			paint.setAlpha((int) (255 * alpha));
-			getCanvas().drawImageRect(imageHelper.get(textureId), Rect.makeXYWH(x, y, width, height), paint);
+			getCanvas().drawImageRect(image, Rect.makeWH(image.getWidth(), image.getHeight()),
+					Rect.makeXYWH(x, y, width, height), SamplingMode.LINEAR, paint, true);
 		}
 	}
 
@@ -149,7 +155,13 @@ public class Skia {
 	public static void drawImage(int textureId, float x, float y, float width, float height, SurfaceOrigin origin) {
 
 		if (imageHelper.load(textureId, width, height, origin)) {
-			getCanvas().drawImageRect(imageHelper.get(textureId), Rect.makeXYWH(x, y, width, height));
+			Image image = imageHelper.get(textureId);
+			if (image == null) {
+				return;
+			}
+
+			getCanvas().drawImageRect(image, Rect.makeWH(image.getWidth(), image.getHeight()),
+					Rect.makeXYWH(x, y, width, height), SamplingMode.LINEAR, null, true);
 		}
 	}
 
@@ -480,11 +492,18 @@ public class Skia {
 	}
 
 	public static void setAlpha(int alpha) {
+		setAlpha(null, alpha);
+	}
 
+	public static void setAlpha(float x, float y, float width, float height, int alpha) {
+		setAlpha(Rect.makeXYWH(x, y, width, height), alpha);
+	}
+
+	private static void setAlpha(Rect bounds, int alpha) {
 		Paint paint = new Paint();
 		paint.setAlpha(alpha);
 
-		getCanvas().saveLayer(null, paint);
+		getCanvas().saveLayer(bounds, paint);
 	}
 
 	public static Canvas getCanvas() {

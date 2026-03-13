@@ -23,7 +23,7 @@ public class MixinWindow {
         Skia.invalidateTextureCache();
         SkiaContext.invalidateSurface();
         SkiaContext.createSurface(width, height);
-        KawaseBlur.GUI_BLUR.clearDisplayAndCapture();
+        KawaseBlur.GUI_BLUR.resize();
         KawaseBlur.INGAME_BLUR.resize();
     }
 }

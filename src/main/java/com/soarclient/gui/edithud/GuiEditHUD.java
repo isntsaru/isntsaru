@@ -12,7 +12,6 @@ import com.soarclient.gui.api.SimpleSoarGui;
 import com.soarclient.gui.edithud.api.GrabOffset;
 import com.soarclient.gui.edithud.api.HUDCore;
 import com.soarclient.gui.edithud.api.SnappingLine;
-import com.soarclient.logger.SoarLogger;
 import com.soarclient.management.config.ConfigType;
 import com.soarclient.management.mod.api.Position;
 import com.soarclient.management.mod.api.hud.HUDMod;
@@ -26,7 +25,6 @@ public class GuiEditHUD extends SimpleSoarGui {
 
 	private static final float SCALE_CHANGE_AMOUNT = 0.1F;
 	private static final float DEFAULT_LINE_WIDTH = 0.5F;
-	private static final long DRAG_LOG_INTERVAL_MS = 250L;
 
 	private final Screen prevScreen;
 	private final List<HUDMod> mods;
@@ -34,7 +32,6 @@ public class GuiEditHUD extends SimpleSoarGui {
 
 	private Optional<ObjectObjectImmutablePair<HUDMod, GrabOffset>> selectedMod;
 	private boolean snapping;
-	private long lastDragLogTime;
 
 	public GuiEditHUD(Screen prevScreen) {
 		super(true);
@@ -43,7 +40,6 @@ public class GuiEditHUD extends SimpleSoarGui {
 		this.mods = initializeMods();
 		this.selectedMod = Optional.empty();
 		HUDCore.isEditing = true;
-		SoarLogger.info("HUD", "Entered HUD editor with " + mods.size() + " registered HUD mods");
 	}
 
 	private List<HUDMod> initializeMods() {
@@ -81,7 +77,6 @@ public class GuiEditHUD extends SimpleSoarGui {
 			if (button == GLFW.GLFW_MOUSE_BUTTON_MIDDLE) {
 				mod.getPosition().setScale(1.0F);
 				mod.ensureEditorBounds();
-				SoarLogger.info("HUD", "Reset editor scale " + mod.getRawName() + " bounds=" + formatBounds(mod));
 				return;
 			}
 
@@ -89,15 +84,11 @@ public class GuiEditHUD extends SimpleSoarGui {
 					(float) (mouseY - mod.getPosition().getY()));
 			selectedMod = Optional.of(ObjectObjectImmutablePair.of(mod, offset));
 			snapping = button == GLFW.GLFW_MOUSE_BUTTON_LEFT;
-			lastDragLogTime = 0L;
-			SoarLogger.info("HUD", "Drag start " + mod.getRawName() + " bounds=" + formatBounds(mod));
 		});
 	}
 
 	@Override
 	public void mouseReleased(double mouseX, double mouseY, int button) {
-		selectedMod.ifPresent(pair -> SoarLogger.info("HUD", "Drag end " + pair.left().getRawName() + " bounds="
-				+ formatBounds(pair.left())));
 		selectedMod = Optional.empty();
 		Soar.getInstance().getConfigManager().save(ConfigType.MOD);
 	}
@@ -106,7 +97,6 @@ public class GuiEditHUD extends SimpleSoarGui {
 	public void keyPressed(int keyCode, int scanCode, int modifiers) {
 		if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
 			HUDCore.isEditing = false;
-			SoarLogger.info("HUD", "Exited HUD editor");
 			Soar.getInstance().getConfigManager().save(ConfigType.MOD);
 			client.setScreen(prevScreen);
 		}
@@ -152,7 +142,6 @@ public class GuiEditHUD extends SimpleSoarGui {
 
 			position.setScale(newScale);
 			mod.ensureEditorBounds();
-			SoarLogger.info("HUD", "Scale " + mod.getRawName() + " -> " + newScale + " bounds=" + formatBounds(mod));
 			Soar.getInstance().getConfigManager().save(ConfigType.MOD);
 		});
 	}
@@ -204,7 +193,6 @@ public class GuiEditHUD extends SimpleSoarGui {
 		y = clamp(y, 0.0F, maxY);
 
 		position.setPosition(x, y);
-		logDragUpdate(mod, x, y, width, height);
 	}
 
 	private float getXSnapping(float lineWidth, float x, float width, boolean multipleSides) {
@@ -280,17 +268,6 @@ public class GuiEditHUD extends SimpleSoarGui {
 				});
 
 		return lines;
-	}
-
-	private void logDragUpdate(HUDMod mod, float x, float y, float width, float height) {
-		long now = System.currentTimeMillis();
-		if (now - lastDragLogTime < DRAG_LOG_INTERVAL_MS) {
-			return;
-		}
-
-		lastDragLogTime = now;
-		SoarLogger.info("HUD", "Drag update " + mod.getRawName() + " -> " + Math.round(x) + "," + Math.round(y)
-				+ " " + Math.round(width) + "x" + Math.round(height));
 	}
 
 	private List<HUDMod> getRenderOrder() {

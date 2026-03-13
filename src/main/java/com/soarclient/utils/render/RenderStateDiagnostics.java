@@ -4,8 +4,9 @@ import com.soarclient.logger.SoarLogger;
 
 public final class RenderStateDiagnostics {
 
-	private static final boolean ENABLED = true;
+	private static final boolean ENABLED = false;
 	private static int pendingWorldResumeLogs;
+	private static int pendingWorldResumePhase;
 	private static String pendingWorldResumeReason = "";
 
 	private RenderStateDiagnostics() {
@@ -23,7 +24,8 @@ public final class RenderStateDiagnostics {
 		log("set-screen from=" + fromScreen + " to=" + toScreen);
 		if (awaitingWorldResume) {
 			pendingWorldResumeReason = fromScreen + "->" + toScreen;
-			pendingWorldResumeLogs = 2;
+			pendingWorldResumeLogs = 4;
+			pendingWorldResumePhase = 0;
 		}
 	}
 
@@ -32,10 +34,13 @@ public final class RenderStateDiagnostics {
 			return;
 		}
 
-		log("world-resume-" + phase + " reason=" + pendingWorldResumeReason);
+		int frameIndex = (pendingWorldResumePhase / 2) + 1;
+		log("world-resume-" + phase + " frame=" + frameIndex + " reason=" + pendingWorldResumeReason);
+		pendingWorldResumePhase++;
 		pendingWorldResumeLogs--;
 		if (pendingWorldResumeLogs <= 0) {
 			pendingWorldResumeReason = "";
+			pendingWorldResumePhase = 0;
 		}
 	}
 

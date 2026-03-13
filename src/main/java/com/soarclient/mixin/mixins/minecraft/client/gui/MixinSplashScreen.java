@@ -5,8 +5,11 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.SplashOverlay;
+import net.minecraft.client.texture.NativeImage;
+import net.minecraft.client.texture.NativeImageBackedTexture;
 import net.minecraft.resource.ResourceReload;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Util;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -15,6 +18,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -25,13 +30,25 @@ public abstract class MixinSplashScreen {
     @Shadow @Final private ResourceReload reload;
     @Shadow @Final private Consumer<Optional<Throwable>> exceptionHandler;
 
-    @Unique private static final Identifier CUSTOM_LOGO = Identifier.of("soar", "logo.png");
-    @Unique private static final int LOGO_ACTUAL_SIZE = 1080;
-    @Unique private static final float LOGO_SCALE = 0.15f;
+    @Unique private static final Identifier CUSTOM_LOGO = Identifier.of("soar", "dynamic/loadingicon");
+    @Unique private static final String CUSTOM_LOGO_RESOURCE_PATH = "/assets/soar/loadingicon.png";
+    @Unique private static final float LOGO_SCREEN_RATIO = 0.24f;
+    @Unique private static final int LOGO_MIN_SIZE = 112;
+    @Unique private static final int LOGO_MAX_SIZE = 256;
     @Unique private static final int BACKGROUND_COLOR = 0xFF000000;
     @Unique private static final int PROGRESS_BAR_COLOR = 0xFFFFFFFF;
-    @Unique private static final int PROGRESS_BAR_BG_COLOR = 0xFF303030;
-    @Unique private static final int PROGRESS_BAR_HEIGHT = 2;
+    @Unique private static final int PROGRESS_BAR_BG_COLOR = 0xFF4A4A4A;
+    @Unique private static final int PROGRESS_BAR_HEIGHT = 10;
+    @Unique private static final long MIN_VISIBLE_DURATION_MS = 500L;
+    @Unique private static final long COMPLETE_HOLD_DURATION_MS = 250L;
+
+    @Unique private long soar_firstRenderTime = -1L;
+    @Unique private long soar_reloadCompleteTime = -1L;
+    @Unique private boolean soar_reloadHandled;
+    @Unique private float soar_displayProgress;
+    @Unique private boolean soar_logoLoaded;
+    @Unique private int soar_logoTextureWidth = 1024;
+    @Unique private int soar_logoTextureHeight = 1024;
 
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     private void soar_render(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
@@ -41,53 +58,96 @@ public abstract class MixinSplashScreen {
             return;
         }
 
-        if (this.reload.isComplete()) {
-            soar_finishReload();
-            ci.cancel();
-            return;
+        ci.cancel();
+        long now = Util.getMeasuringTimeMs();
+        if (this.soar_firstRenderTime < 0L) {
+            this.soar_firstRenderTime = now;
         }
 
-        ci.cancel();
+        float progress = clamp(this.reload.getProgress());
+        this.soar_displayProgress = Math.max(this.soar_displayProgress, progress);
+        if (this.reload.isComplete()) {
+            this.soar_displayProgress = 1.0F;
+            if (!this.soar_reloadHandled) {
+                this.soar_reloadHandled = true;
+                this.soar_reloadCompleteTime = now;
+                soar_finishReload(width, height);
+            }
+        }
+
         soar_restoreOverlayState();
+        context.createNewRootLayer();
         context.fill(0, 0, width, height, BACKGROUND_COLOR);
         soar_renderLogo(context, width, height);
-        soar_renderProgressBar(context, width, height, clamp(this.reload.getProgress()));
+        soar_renderProgressBar(context, width, height, this.soar_displayProgress);
         soar_restoreOverlayState();
+
+        if (this.soar_reloadHandled && soar_canCloseOverlay(now)) {
+            this.client.setOverlay(null);
+        }
     }
 
     @Unique
     private void soar_renderLogo(DrawContext context, int width, int height) {
-        int maxLogoSize = Math.max(64, Math.min(width, height) - 48);
-        int scaledSize = Math.min((int) (LOGO_ACTUAL_SIZE * LOGO_SCALE), maxLogoSize);
+        soar_ensureLogoTexture();
+
+        int scaledSize = Math.max(LOGO_MIN_SIZE, Math.min((int) (Math.min(width, height) * LOGO_SCREEN_RATIO), LOGO_MAX_SIZE));
         int logoX = (width - scaledSize) / 2;
-        int logoY = Math.max(16, (height - scaledSize) / 2 - 12);
-        context.drawTexture(RenderPipelines.GUI_TEXTURED, CUSTOM_LOGO, logoX, logoY,
-            0.0F, 0.0F, scaledSize, scaledSize, LOGO_ACTUAL_SIZE, LOGO_ACTUAL_SIZE);
+        int logoY = (height - scaledSize) / 2;
+        if (this.soar_logoLoaded) {
+            context.drawTexture(RenderPipelines.GUI_TEXTURED, CUSTOM_LOGO, logoX, logoY,
+                0.0F, 0.0F, scaledSize, scaledSize, this.soar_logoTextureWidth, this.soar_logoTextureHeight);
+            return;
+        }
+
+        int fallbackInset = Math.max(10, scaledSize / 6);
+        context.fill(logoX, logoY, logoX + scaledSize, logoY + scaledSize, 0x22FFFFFF);
+        context.fill(logoX + fallbackInset, logoY + fallbackInset, logoX + scaledSize - fallbackInset, logoY + scaledSize - fallbackInset, 0xFFFFFFFF);
     }
 
     @Unique
     private void soar_renderProgressBar(DrawContext context, int width, int height, float progress) {
-        int barWidth = Math.max(80, Math.min(width - 32, width / 3));
-        int barLeft = (width - barWidth) / 2;
-        int barTop = Math.max(12, height - 26);
-        int barBottom = barTop + PROGRESS_BAR_HEIGHT;
-        int progressWidth = Math.round(barWidth * clamp(progress));
+        int barTop = Math.max(0, height - PROGRESS_BAR_HEIGHT);
+        int progressWidth = Math.round(width * clamp(progress));
 
-        context.fill(barLeft, barTop, barLeft + barWidth, barBottom, PROGRESS_BAR_BG_COLOR);
+        context.fill(0, barTop, width, height, PROGRESS_BAR_BG_COLOR);
         if (progressWidth > 0) {
-            context.fill(barLeft, barTop, barLeft + progressWidth, barBottom, PROGRESS_BAR_COLOR);
+            context.fill(0, barTop, progressWidth, height, PROGRESS_BAR_COLOR);
         }
     }
 
     @Unique
-    private void soar_finishReload() {
+    private void soar_ensureLogoTexture() {
+        if (this.soar_logoLoaded) {
+            return;
+        }
+
+        try (InputStream stream = MixinSplashScreen.class.getResourceAsStream(CUSTOM_LOGO_RESOURCE_PATH)) {
+            if (stream == null) {
+                return;
+            }
+
+            NativeImage image = NativeImage.read(stream);
+            this.soar_logoTextureWidth = image.getWidth();
+            this.soar_logoTextureHeight = image.getHeight();
+            this.client.getTextureManager().registerTexture(CUSTOM_LOGO,
+                new NativeImageBackedTexture(() -> "soar_loading_icon", image));
+            this.soar_logoLoaded = true;
+        } catch (IOException ignored) {
+        }
+    }
+
+    @Unique
+    private void soar_finishReload(int width, int height) {
         try {
             this.reload.throwException();
             this.exceptionHandler.accept(Optional.empty());
         } catch (Throwable throwable) {
             this.exceptionHandler.accept(Optional.of(throwable));
-        } finally {
-            this.client.setOverlay(null);
+        }
+
+        if (this.client.currentScreen != null) {
+            this.client.currentScreen.init(this.client, width, height);
         }
     }
 
@@ -96,6 +156,13 @@ public abstract class MixinSplashScreen {
         GlStateManager._disableScissorTest();
         GlStateManager._disableDepthTest();
         GlStateManager._colorMask(true, true, true, true);
+    }
+
+    @Unique
+    private boolean soar_canCloseOverlay(long now) {
+        long visibleFor = now - this.soar_firstRenderTime;
+        long completeFor = this.soar_reloadCompleteTime < 0L ? 0L : now - this.soar_reloadCompleteTime;
+        return visibleFor >= MIN_VISIBLE_DURATION_MS && completeFor >= COMPLETE_HOLD_DURATION_MS;
     }
 
     @Unique

@@ -18,13 +18,13 @@ import com.soarclient.event.client.RenderHotbarEvent;
 import com.soarclient.event.client.RenderSkiaEvent;
 import com.soarclient.event.client.RenderSkiaPostEvent;
 import com.soarclient.gui.edithud.api.HUDCore;
-import com.soarclient.logger.SoarLogger;
 import com.soarclient.management.mod.Mod;
 import com.soarclient.management.mod.ModCategory;
 import com.soarclient.management.mod.api.Position;
 import com.soarclient.management.mod.api.hud.design.HUDDesign;
 import com.soarclient.skia.Skia;
 import com.soarclient.skia.font.Fonts;
+import com.soarclient.utils.render.GlStateSnapshot;
 
 import io.github.humbleui.skija.Font;
 import net.minecraft.client.gui.DrawContext;
@@ -37,26 +37,19 @@ public abstract class HUDMod extends Mod {
 
 	protected Position position;
 
-	private boolean firstDrawLogged;
-	private boolean editorFallbackLogged;
-	private boolean editorAuxIssueLogged;
-
 	public HUDMod(String name, String description, String icon) {
 		super(name, description, icon, ModCategory.HUD);
 		this.position = new Position(100, 100, 0, 0);
 		this.setMovable(true);
-		resetDebugState();
 	}
 
 	@Override
 	public void onEnable() {
-		resetDebugState();
 		super.onEnable();
 	}
 
 	@Override
 	public void onDisable() {
-		resetDebugState();
 		super.onDisable();
 	}
 
@@ -117,10 +110,13 @@ public abstract class HUDMod extends Mod {
 			return;
 		}
 
+		GlStateSnapshot state = GlStateSnapshot.capture();
 		try {
 			dispatchEditorEvent(new RenderHotbarEvent(context, 0.0F));
 		} catch (Throwable throwable) {
 			logEditorAuxIssue("hotbar:" + throwable.getClass().getSimpleName());
+		} finally {
+			state.restore();
 		}
 	}
 
@@ -276,25 +272,12 @@ public abstract class HUDMod extends Mod {
 	}
 
 	private void logFirstDrawIfNeeded(String stage) {
-		if (!firstDrawLogged) {
-			firstDrawLogged = true;
-			SoarLogger.info("HUD", "First draw " + getRawName() + " stage=" + stage + " bounds=" + formatBounds());
-		}
 	}
 
 	private void logEditorFallback(String reason) {
-		if (!editorFallbackLogged) {
-			editorFallbackLogged = true;
-			SoarLogger.warn("HUD", "Editor fallback " + getRawName() + " reason=" + reason + " bounds="
-					+ Math.round(getEditorPreviewWidth()) + "x" + Math.round(getEditorPreviewHeight()));
-		}
 	}
 
 	private void logEditorAuxIssue(String reason) {
-		if (!editorAuxIssueLogged) {
-			editorAuxIssueLogged = true;
-			SoarLogger.warn("HUD", "Editor aux fallback " + getRawName() + " reason=" + reason);
-		}
 	}
 
 	private String formatBounds() {
@@ -303,9 +286,6 @@ public abstract class HUDMod extends Mod {
 	}
 
 	private void resetDebugState() {
-		firstDrawLogged = false;
-		editorFallbackLogged = false;
-		editorAuxIssueLogged = false;
 	}
 
 	private <T extends Event> boolean dispatchEditorEvent(T event) throws Throwable {

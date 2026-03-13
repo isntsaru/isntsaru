@@ -26,7 +26,7 @@ import net.minecraft.client.util.Window;
 
 public class KawaseBlur {
 
-	private static final boolean DIAGNOSTICS_ENABLED = true;
+	private static final boolean DIAGNOSTICS_ENABLED = false;
 	private static final String MODE_FRESH_CAPTURE = "fresh-capture";
 	private static final String MODE_FROZEN_LAST_GOOD = "frozen-last-good";
 	private static final String MODE_PLAIN_FALLBACK = "plain-fallback";

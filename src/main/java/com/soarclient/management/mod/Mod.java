@@ -2,7 +2,6 @@ package com.soarclient.management.mod;
 
 import com.soarclient.event.EventBus;
 import com.soarclient.event.impl.ModToggleEvent;
-import com.soarclient.logger.SoarLogger;
 import com.soarclient.utils.language.I18n;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -106,8 +105,5 @@ public class Mod {
 	}
 
 	private void logToggle(boolean enabled) {
-		if (category == ModCategory.HUD) {
-			SoarLogger.info("HUD", (enabled ? "Enabled " : "Disabled ") + getRawName());
-		}
 	}
 }
