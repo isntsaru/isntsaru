@@ -57,7 +57,7 @@ dependencies {
 
 	// Browser, protocol-translation, and bundled render/perf mods stay out of the 1.21.8 stabilization pass.
 
-	jij 'com.github.ben-manes.caffeine:caffeine:3.2.3'
+	jij 'com.github.ben-manes.caffeine:caffeine:3.2.4'
 	jij 'io.github.humbleui:types:0.2.0'
 	jij 'io.github.humbleui:skija-windows-x64:0.143.8'
 	jij 'io.github.humbleui:skija-linux-x64:0.143.8'
